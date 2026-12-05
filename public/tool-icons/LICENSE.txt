@@ -19,3 +19,7 @@
     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE
+
+about.svg (the waving hand) and canvas.svg (the ledger, for Notes) are from Twemoji, Copyright 2020 Twitter, Inc and
+other contributors, licensed under CC-BY 4.0:
+https://creativecommons.org/licenses/by/4.0/ (source: https://github.com/jdecked/twemoji)
