@@ -1,4 +1,4 @@
-import{C as h,a as g,B as i}from"./about-content--JaBO-HJ.js";import{t as l}from"./tables-D2emgc0r.js";import{now as y}from"./db-DHWx8Fue.js";import{k as p,l as $}from"./been-to-bIB5Vt1F.js";import{S as C,D as j,a as m,b as o}from"./mana-app-QIuNsTSO.js";import"./profile-1_pPdZcE.js";import"./index-Ct-jMmtr.js";import"./mana-store-DZJeUmxQ.js";import"./models-wT6desCg.js";const d=(...e)=>`In his own words:
+import{C as h,a as g,B as i}from"./about-content--JaBO-HJ.js";import{t as l}from"./tables-D2emgc0r.js";import{now as y}from"./db-DHWx8Fue.js";import{k as p,l as $}from"./been-to-bIB5Vt1F.js";import{S as C,D as j,a as m,b as o}from"./mana-app-De2K63js.js";import"./profile-1_pPdZcE.js";import"./index-CN4MfJqd.js";import"./mana-store-DZJeUmxQ.js";import"./models-wT6desCg.js";const d=(...e)=>`In his own words:
 
 ${e.filter(Boolean).map(t=>`> ${t}`).join(`
 >
