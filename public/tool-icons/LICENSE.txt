@@ -20,6 +20,7 @@
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE
 
-about.svg (the waving hand) and canvas.svg (the ledger, for Notes) are from Twemoji, Copyright 2020 Twitter, Inc and
+about.svg (the waving hand), canvas.svg (the ledger, for Notes), books.svg (the books), newsroom.svg (the office
+building, for The office) and visitor-chat.svg (the speech balloon) are from Twemoji, Copyright 2020 Twitter, Inc and
 other contributors, licensed under CC-BY 4.0:
 https://creativecommons.org/licenses/by/4.0/ (source: https://github.com/jdecked/twemoji)
