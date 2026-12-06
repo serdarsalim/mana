@@ -1,28 +1,27 @@
 # Mana
 
-**Your own AI office.** A self-hosted personal AI that keeps your goals, money, people and projects in one place. Its agents share one memory and keep working while you're away.
+Mana is my own AI workspace. It runs on a Mac at my home, keeps my notes, goals and memory in files I own, and gives every AI tool I use the same memory.
 
-[![Mana's office](docs/screenshot.png)](https://mana.serdarsalim.com)
+This repo is its public face: the website at [serdarsalim.com](https://serdarsalim.com).
 
-**[Try the demo](https://mana.serdarsalim.com)**. No sign-up. Everything you do stays in your browser.
+[![Mana's Tools screen on serdarsalim.com](docs/screenshot.png)](https://serdarsalim.com/#/tools)
 
-## What's in the demo
+## Why I built it
 
-- Goals with weekly tasks, expenses and net worth, groceries and pantry
-- Circles of people with notes, learning paths and a blog writer
-- The office, where your agents sit at their desks
-- A chat owl with scripted replies, so you can see how talking to Mana feels
+Every AI tool starts from zero. Claude forgets what I told Codex, and a new chat forgets what I decided last week. So I kept retyping the same context, and it lived on servers I don't control.
 
-It's the real Mana app with the server swapped for your browser's storage, so it works without a backend, an AI model or an account. Voice, live AI and background agents need a real Mana. The full server version will be published later.
+What Mana does about it:
 
-## Run it locally
+- Claude Code, Codex and anything else that speaks MCP read and write one shared memory, so I explain a project once.
+- That memory is plain Markdown files and a SQLite database on my own machine. No company holds it, and I can read every byte.
+- When one agent finishes something another needs, it leaves a note in that agent's inbox, so I'm not the one carrying context between them.
+- Around the memory sit the apps I use daily: notes that publish as my blog, goals, a Quran reader, books, and a chat where visitors can reach me.
 
-```bash
-cd public
-python3 -m http.server 8080
-```
+## What's in this repo
 
-Then open http://127.0.0.1:8080. How the demo gets built and published is in [docs/publishing.md](docs/publishing.md).
+The website as it's served: the compiled app in `public/` and the scripts that publish it. The server and my memory stay private. On serdarsalim.com the app runs on sample data in your browser, so you can click through the real thing without an account.
+
+How a release gets here is in [docs/publishing.md](docs/publishing.md).
 
 ## License
 

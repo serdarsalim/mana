@@ -1,4 +1,4 @@
-# Publishing the demo
+# Publishing the website
 
 Vercel serves the prebuilt `public/` directory as static files. It does **not** build Mana. Run `./publish.sh` to fast-forward the local Mana source, check types and API contracts, rebuild `public/`, and scan the artifact. It never commits or pushes, and it never hard-resets source changes.
 
