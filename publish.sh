@@ -49,6 +49,15 @@ node scripts/check-demo.mjs
 echo "▸ Building demo into $HERE/public"
 DEMO_OUT_DIR="$HERE/public" node node_modules/vite/bin/vite.js build --mode demo
 cp node_modules/msw/lib/mockServiceWorker.js "$HERE/public/mockServiceWorker.js"
+# Serdar's favourite Quran recordings (about 85 MB of per-ayah mp3s), copied
+# read-only from production into a local cache so a rebuild only fetches what
+# changed, then into the bundle. The Quran lists none when they're missing.
+echo "▸ Copying the Quran recordings"
+if "$SRC/scripts/dev/pull-quran-recordings.sh" "$HERE/.recordings-cache"; then :
+else echo "  couldn't reach production; using the last copy" >&2; fi
+if [ -f "$HERE/.recordings-cache/quran-recordings/index.json" ]; then
+  cp -R "$HERE/.recordings-cache/quran-recordings" "$HERE/public/quran-recordings"
+fi
 SOURCE_SHA="$(git rev-parse HEAD)" DEMO_PUBLIC="$HERE/public" node --input-type=module <<'NODE'
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
