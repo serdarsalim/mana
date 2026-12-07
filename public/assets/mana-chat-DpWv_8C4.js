@@ -1,4 +1,4 @@
-import{C as h,a as g,B as i}from"./about-content--JaBO-HJ.js";import{t as l}from"./tables-D2emgc0r.js";import{now as y}from"./db-DHWx8Fue.js";import{k as p,l as $}from"./been-to-bIB5Vt1F.js";import{S as C,D as j,a as m,b as o}from"./mana-app-z39h_nsy.js";import"./profile-1_pPdZcE.js";import"./index-Dd6bqaRW.js";import"./mana-store-DZJeUmxQ.js";import"./models-wT6desCg.js";const d=(...e)=>`In his own words:
+import{C as h,a as g,B as i}from"./about-content--JaBO-HJ.js";import{t as l}from"./tables-D2emgc0r.js";import{now as y}from"./db-DHWx8Fue.js";import{k as p,l as $}from"./been-to-CQPL3gLx.js";import{S as C,D as j,a as m,b as o}from"./mana-app-BoQ8soBd.js";import"./profile-1_pPdZcE.js";import"./index-D2-a_Yje.js";import"./mana-store-DyOi2Y9E.js";import"./models-wT6desCg.js";const d=(...e)=>`In his own words:
 
 ${e.filter(Boolean).map(t=>`> ${t}`).join(`
 >
@@ -9,7 +9,7 @@ ${w}
 
 This week ${c} of ${a.length} tasks are done.${u?` Still open: ${u}.`:""} Open **Goals** to tick one off.
 
-${o("Add a task: call the bank","What's he building?")}`}}function x(e){const t=p(),a=l.commitments.where(r=>r.week===t).reduce((r,c)=>Math.max(r,c.sort_order),-1);return l.commitments.insert({week:t,title:b(e),goal_id:null,key_result_id:null,done:0,created_at:y(),completed_at:null,sort_order:a+1,owner:"you",recurring:0,series_id:null}),{text:`Added "${b(e)}" to this week. You'll find it in **Goals**, under No goal.
+${o("Add a task: call the bank","What's he building?")}`}}function x(e){const t=p(),a=l.commitments.where(r=>r.week===t).reduce((r,c)=>Math.max(r,c.sort_order),-1);return l.commitments.insert({week:t,title:b(e),goal_id:null,key_result_id:null,done:0,created_at:y(),completed_at:null,sort_order:a+1,owner:"you",recurring:0,series_id:null,hidden:0}),{text:`Added "${b(e)}" to this week. You'll find it in **Goals**, under No goal.
 
 ${o("What are my goals this week?","What is Mana?")}`,ops:{action:"refresh",week:t}}}function W(){const e=$().filter(a=>a.visited),t=e.filter(a=>a.lived).length;return{text:`Serdar has been to ${e.length} countries and lived in ${t} of them. Open **Been to** for the map and what he thinks of each one.
 
