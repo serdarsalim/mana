@@ -1,15 +1,15 @@
-import{C as h,a as g,B as i}from"./about-content-D2VVeb6z.js";import{t as l}from"./tables-D2emgc0r.js";import{now as y}from"./db-DHWx8Fue.js";import{l as p,m as $}from"./been-to-DVe6GfQ9.js";import{S as C,D as j,a as m,b as o}from"./mana-app-Ddb1fORz.js";import"./profile-DMe2zCuK.js";import"./index-ChdwRnmz.js";import"./mana-store-B9D8LyVF.js";import"./models-BdmqjoDK.js";const d=(...e)=>`In his own words:
+import{C as h,a as g,B as i}from"./about-content-D2VVeb6z.js";import{t as l}from"./tables-D2emgc0r.js";import{now as y}from"./db-DHWx8Fue.js";import{l as p,m as $}from"./been-to-DmWg_Sq7.js";import{S as C,D as j,a as m,b as o}from"./mana-app-0va5YvP2.js";import"./profile-DMe2zCuK.js";import"./weekly-progress-9yFSwAQi.js";import"./index-DupEOk02.js";import"./mana-store-B9D8LyVF.js";import"./models-BdmqjoDK.js";const d=(...e)=>`In his own words:
 
 ${e.filter(Boolean).map(t=>`> ${t}`).join(`
 >
-`)}`,n=e=>g.find(t=>t.name===e);function f(e){const a=(e.match(/\b(?:add|create|new)\s+(?:a\s+)?(?:task|to-?do)\s*:?\s*(?:to\s+)?(.+?)\s*[.!?]*$/i)??e.match(/\b(?:remind me to|i need to)\s+(.+?)\s*[.!?]*$/i))?.[1]?.replace(/\s+(?:to|for)\s+(?:this|the)\s+week$/i,"").trim();return a&&a.length<=80?a:null}const b=e=>e.charAt(0).toUpperCase()+e.slice(1);function v(){const e=p(),t=l.goals.where(s=>s.status==="active"),a=l.commitments.where(s=>s.week===e).sort((s,k)=>s.sort_order-k.sort_order),r=a.filter(s=>!s.done),c=a.length-r.length,w=t.map(s=>`- **${s.title}**`).join(`
-`),u=r.slice(0,3).map(s=>s.title).join("; ");return{text:`Serdar's goals right now:
+`)}`,n=e=>g.find(t=>t.name===e);function f(e){const a=(e.match(/\b(?:add|create|new)\s+(?:a\s+)?(?:task|to-?do)\s*:?\s*(?:to\s+)?(.+?)\s*[.!?]*$/i)??e.match(/\b(?:remind me to|i need to)\s+(.+?)\s*[.!?]*$/i))?.[1]?.replace(/\s+(?:to|for)\s+(?:this|the)\s+week$/i,"").trim();return a&&a.length<=80?a:null}const b=e=>e.charAt(0).toUpperCase()+e.slice(1);function v(){const e=p(),t=l.goals.where(r=>r.status==="active"),a=l.commitments.where(r=>r.week===e).sort((r,k)=>r.sort_order-k.sort_order),s=a.filter(r=>!r.done),c=a.length-s.length,w=t.map(r=>`- **${r.title}**`).join(`
+`),u=s.slice(0,3).map(r=>r.title).join("; ");return{text:`Serdar's goals right now:
 
 ${w}
 
 This week ${c} of ${a.length} tasks are done.${u?` Still open: ${u}.`:""} Open **Goals** to tick one off.
 
-${o("Add a task: call the bank","What's he building?")}`}}function x(e){const t=p(),a=l.commitments.where(r=>r.week===t).reduce((r,c)=>Math.max(r,c.sort_order),-1);return l.commitments.insert({week:t,title:b(e),goal_id:null,key_result_id:null,done:0,created_at:y(),completed_at:null,sort_order:a+1,owner:"you",recurring:0,series_id:null,hidden:0}),{text:`Added "${b(e)}" to this week. You'll find it in **Goals**, under No goal.
+${o("Add a task: call the bank","What's he building?")}`}}function x(e){const t=p(),a=l.commitments.where(s=>s.week===t).reduce((s,c)=>Math.max(s,c.sort_order),-1);return l.commitments.insert({week:t,title:b(e),goal_id:null,key_result_id:null,done:0,created_at:y(),completed_at:null,sort_order:a+1,owner:"you",recurring:0,series_id:null,hidden:0}),{text:`Added "${b(e)}" to this week. You'll find it in **Goals**, under No goal.
 
 ${o("What are my goals this week?","What is Mana?")}`,ops:{action:"refresh",week:t}}}function W(){const e=$().filter(a=>a.visited),t=e.filter(a=>a.lived).length;return{text:`Serdar has been to ${e.length} countries and lived in ${t} of them. Open **Been to** for the map and what he thinks of each one.
 
@@ -55,6 +55,6 @@ ${o("What's he building?","Where does he live?","How do I reach him?")}`})},{id:
 
 ${m}`})},{id:"thanks",match:/\b(thanks?|thank you|cheers|great|nice|cool|awesome)\b/i,reply:()=>({text:`You're welcome. Anything else?
 
-${m}`})}];function L(e){const t=e.trim();for(const a of S){if(!a.match.test(t))continue;const r=a.reply(t);if(r)return r}return{text:`I'm on a script here, so I only understand a few things. These work:
+${m}`})}];function N(e){const t=e.trim();for(const a of S){if(!a.match.test(t))continue;const s=a.reply(t);if(s)return s}return{text:`I'm on a script here, so I only understand a few things. These work:
 
-${m}`}}export{j as DEMO_GREETING,C as SUGGESTED,L as demoChatReply};
+${m}`}}export{j as DEMO_GREETING,C as SUGGESTED,N as demoChatReply};
