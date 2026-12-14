@@ -7,7 +7,7 @@
 #   3. emit the static bundle into ./public, which Vercel serves as-is
 #
 # It does NOT commit or push — review the diff, then commit + push to deploy.
-# Pushing to this repo is what triggers Vercel → mana.serdarsalim.com.
+# Pushing to this repo is what triggers Vercel → serdarsalim.com.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -72,4 +72,4 @@ node "$HERE/scripts/check-bundle.mjs"
 echo
 echo "✓ Built. Static bundle is in public/ (compiled files + fake seed only — no vault content)."
 echo "  Review and commit the bundle. Push only after Serdar authorizes deployment."
-echo "  That push triggers Vercel → https://mana.serdarsalim.com"
+echo "  That push triggers Vercel → https://serdarsalim.com"
