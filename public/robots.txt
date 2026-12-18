@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /demo-build.json
+Disallow: /api/
 
 Sitemap: https://serdarsalim.com/sitemap.xml

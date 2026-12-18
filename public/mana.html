@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mana: one memory for every AI tool, on your own machine · Serdar Salim</title>
+  <meta name="description" content="Mana is Serdar Salim's self-hosted AI workspace. Claude Code, Codex and other MCP clients share one memory, kept as Markdown and SQLite on his own machine, with his own apps built around it." />
+  <link rel="canonical" href="https://serdarsalim.com/mana" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Serdar Salim" />
+  <meta property="og:title" content="Mana: one memory for every AI tool, on your own machine" />
+  <meta property="og:description" content="A self-hosted AI workspace. Claude Code, Codex and other MCP clients share one memory, kept as plain files on my own machine." />
+  <meta property="og:url" content="https://serdarsalim.com/mana" />
+  <meta property="og:image" content="https://serdarsalim.com/share-card.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Mana: one memory for every AI tool, on your own machine" />
+  <meta name="twitter:description" content="A self-hosted AI workspace. Claude Code, Codex and other MCP clients share one memory, kept as plain files on my own machine." />
+  <meta name="twitter:image" content="https://serdarsalim.com/share-card.jpg" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+    {"@type":"SoftwareApplication","name":"Mana","url":"https://serdarsalim.com/mana","applicationCategory":"ProductivityApplication","operatingSystem":"macOS","description":"A self-hosted AI workspace. Claude Code, Codex and other MCP clients share one memory, kept as Markdown files and a SQLite database on the owner's machine, with apps built around it.","author":{"@type":"Person","name":"Serdar Salim","url":"https://serdarsalim.com/"},"sameAs":["https://github.com/serdarsalim/mana"]},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"How do I give Claude Code and Codex the same memory?","acceptedAnswer":{"@type":"Answer","text":"Run one MCP server that holds the memory and register it in both tools. Both connect to the same server, so a decision saved in a Codex session is there when Claude Code starts the next one."}},
+      {"@type":"Question","name":"Can I keep my AI memory on my own server?","acceptedAnswer":{"@type":"Answer","text":"Yes. Mana's memory stays on the owner's machine as Markdown files under git and a SQLite database. The models still see what an agent puts in a conversation, as with any AI tool."}},
+      {"@type":"Question","name":"Can I build my own apps on top of my AI memory?","acceptedAnswer":{"@type":"Answer","text":"Yes. In Mana each app is a screen in the cockpit plus tools on the same MCP server, so any agent can read and change it."}}
+    ]}
+  ]}</script>
+  <style>
+    :root { color-scheme: light dark; --bg: #f4f2ee; --fg: #1f1d1a; --muted: #6b665e; --line: #ddd8cf; --accent: #2f5d50; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #111214; --fg: #e9e6e1; --muted: #a29d94; --line: #2c2d30; --accent: #8cc4b0; } }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 42rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; }
+    nav { font-size: 15px; color: var(--muted); margin-bottom: 2.5rem; }
+    a { color: var(--accent); }
+    nav a { color: inherit; }
+    h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 .75rem; }
+    h2 { font-size: 1.35rem; margin: 2.75rem 0 .75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+    h3 { font-size: 1.05rem; margin: 1.75rem 0 .35rem; }
+    .lede { font-size: 1.2rem; color: var(--fg); }
+    .actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin: 1.5rem 0 0; }
+    .button { background: var(--accent); color: var(--bg); padding: .55rem 1rem; border-radius: 8px; text-decoration: none; font-weight: 600; }
+    li { margin: .45rem 0; }
+    code { font: 15px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--line); padding: .05rem .3rem; border-radius: 4px; }
+    footer { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+    footer a { color: inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="/">Serdar Salim</a> · <a href="/notes">Articles</a> · Mana</nav>
+
+    <h1>Mana</h1>
+    <p class="lede">My own AI workspace. It runs on a Mac at my home, keeps my memory in plain files I own, and gives every AI tool I use that same memory.</p>
+    <div class="actions">
+      <a class="button" href="/#/tools">Try the live demo</a>
+      <a href="/notes">Read how I work with AI</a>
+    </div>
+
+    <h2>Why I built it</h2>
+    <p>Every AI tool starts from zero. Claude Code doesn't know what I told Codex an hour ago, and a new chat doesn't know what I decided last week. I kept pasting the same context into every session, and that context lived on servers I don't control.</p>
+
+    <h2>What it does</h2>
+    <ul>
+      <li>Every agent shares one memory. Claude Code, Codex and anything else that speaks MCP connect to the same memory server, so I explain a project once.</li>
+      <li>I can read all of it. The memory is Markdown files under git plus a SQLite database, on my own machine. No vendor keeps a copy.</li>
+      <li>Recall handles loose questions. Search runs on meaning (e5 embeddings in Qdrant) and on exact words (BM25) at the same time, so "what did we decide about payments" finds the decision even when it was written differently.</li>
+      <li>Agents hand work to each other. When one finishes something another needs, it leaves a message in that project's inbox, and the next session reads it when it starts. I stopped carrying context between tools.</li>
+      <li>Agents look projects up instead of guessing. Ask for a project by name and you get its folder, repo, current state and open decisions.</li>
+      <li>There's a spare. A second Mac keeps a read-only copy that syncs every 15 minutes. When the main machine is down, agents can still read memory, and saving waits until it's back.</li>
+      <li>My daily apps sit around it: notes that publish as my blog, goals, a Quran reader, books, a chat where visitors can reach me, and an office where the agents show up as characters.</li>
+    </ul>
+
+    <h2>How a session works</h2>
+    <ol>
+      <li>An agent starts and calls <code>start_session</code>. It gets my working rules, the brief for the project it's in (goal, decisions, blockers, next steps) and any handoffs waiting in that project's inbox.</li>
+      <li>While it works, it calls <code>recall</code> to look things up and <code>save_memory</code> for anything a later session would otherwise have to work out again.</li>
+      <li>Before it stops, it rewrites the project's state with <code>update_project_state</code>. The next agent, from whichever vendor, starts where this one left off.</li>
+    </ol>
+
+    <h2>Build your own</h2>
+    <p>You can't install Mana yet. An installable version is being built now, and this page will link to it when it's ready. The pattern is simple enough to build on any stack:</p>
+    <ol>
+      <li>Keep memory as plain files you own: Markdown notes in a git repo, and a small database for facts and project state.</li>
+      <li>Put one MCP server in front of it and connect every agent you use to that server. Now they share one memory.</li>
+      <li>Give the server a handful of tools: start a session, recall, save, update a project's state, message another agent.</li>
+      <li>Index everything twice, by meaning with embeddings and by keyword, so recall works for vague questions and exact names alike.</li>
+      <li>Tell each agent in its instructions file (CLAUDE.md, AGENTS.md) to start a session first and to update the project's state before it finishes.</li>
+    </ol>
+
+    <h2>Questions people ask</h2>
+    <h3>How do I give Claude Code and Codex the same memory?</h3>
+    <p>Run one MCP server that holds the memory and register it in both tools. That's what Mana does: both connect to the same server, so a decision saved in a Codex session is there when Claude Code starts the next one.</p>
+    <h3>Can I keep my AI memory on my own server?</h3>
+    <p>Yes. Mana's memory stays on my machine. The models still see what an agent puts in a conversation, as with any AI tool, but the store itself is files and a database at home.</p>
+    <h3>Can I build my own apps on top of it?</h3>
+    <p>That's how most of Mana grew. Each app is a screen in the cockpit plus tools on the same server, so any agent can read and change it. My blog is a Mana note with a Publish button.</p>
+    <h3>Is it open source?</h3>
+    <p>Not yet. The public side, including this website, is on <a href="https://github.com/serdarsalim/mana">GitHub</a> under AGPL-3.0. The installable version comes next.</p>
+
+    <footer>
+      <a href="/">Serdar Salim</a> · <a href="/notes">Articles</a> · <a href="https://github.com/serdarsalim">GitHub</a> · <a href="https://www.linkedin.com/in/serdarsalim/">LinkedIn</a>
+    </footer>
+  </main>
+</body>
+</html>
