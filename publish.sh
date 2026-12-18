@@ -33,7 +33,7 @@ else
 fi
 
 cd "$SRC/dashboard/client"
-if [ -n "$(git status --porcelain -- . ../src)" ]; then
+if [ -n "$(git status --porcelain -- . ../src ../../extensions)" ]; then
   echo "Commit the client/demo changes before building, so the bundle has a reviewable source revision." >&2
   exit 1
 fi
@@ -43,6 +43,9 @@ echo "▸ Installing client deps"
 CI=true pnpm install --no-frozen-lockfile --ignore-scripts
 
 echo "▸ Checking types and demo contracts"
+# The website and the office are extensions (extensions/website, extensions/newsroom); their code finds
+# the client's packages through a node_modules link that isn't in git.
+node ../scripts/extensions.mjs link
 node node_modules/typescript/bin/tsc --noEmit
 node scripts/check-demo.mjs
 
