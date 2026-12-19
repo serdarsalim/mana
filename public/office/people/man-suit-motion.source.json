@@ -450,7 +450,7 @@
   }
  },
  "status": "contacts baked offline against the office lab proof stage; at real desks the office seats the body from the typing calibration in the asset (scene extras)",
- "authoring": "tools/newsroom/assets/classic-motion/ (adapt-classic.py, pack-classic.mjs)",
+ "authoring": "extensions/newsroom/tool/assets/classic-motion/ (adapt-classic.py, pack-classic.mjs)",
  "man-suit-motion.glb": {
   "sha256": "6b31a324f494d5946a3c32ba90e5f3f572c0cde0d3ba801d559fd76c3bb91bb1"
  }

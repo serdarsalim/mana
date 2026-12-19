@@ -99,7 +99,7 @@
  ],
  "walkSpeed": 1.329,
  "source": {
-  "recipe": "tools/newsroom/assets/kit-cast/recipes/receipts-kit.json",
+  "recipe": "extensions/newsroom/tool/assets/kit-cast/recipes/receipts-kit.json",
   "kits": [
    {
     "pack": "Universal Base Characters (Standard, free)",
@@ -107,7 +107,7 @@
     "page": "https://quaternius.com/packs/universalbasecharacters.html",
     "licence": "CC0-1.0",
     "archiveSha256": "fdbf1804c90dfc1ea03e992bff7da2dfd1a79318e13270a660180f9308455f40",
-    "provenance": "tools/newsroom/assets/kit-cast/provenance/quaternius-universal-base-characters.json"
+    "provenance": "extensions/newsroom/tool/assets/kit-cast/provenance/quaternius-universal-base-characters.json"
    },
    {
     "pack": "Modular Character Outfits - Fantasy (Standard, free)",
@@ -115,7 +115,7 @@
     "page": "https://quaternius.com/packs/modularcharacteroutfitsfantasy.html",
     "licence": "CC0-1.0",
     "archiveSha256": "c3468b18871cc8c8f05ab14df7712baf22cb9f389cbd870babf130e595187f70",
-    "provenance": "tools/newsroom/assets/kit-cast/provenance/quaternius-modular-character-outfits-fantasy.json"
+    "provenance": "extensions/newsroom/tool/assets/kit-cast/provenance/quaternius-modular-character-outfits-fantasy.json"
    }
   ],
   "inputs": {
@@ -138,7 +138,7 @@
    "authoring/source/kits/quaternius-universal-base-characters/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Superhero_Male_Normal.png": "9b25cf9200216eb754b79cf4c63b5380c419780788322f3c57cdd2b3e02679a6",
    "authoring/source/kits/quaternius-universal-base-characters/extracted/Universal Base Characters[Standard]/Base Characters/Godot - UE/T_Hair_1_Normal.png": "57fd0ad8c96a4d01b38769637e066cecaa285b456f6e48ce00863754a457affb"
   },
-  "rigAndClips": "tools/newsroom/assets/classic-motion/build-reference.py (Mesh2Motion CC0 rig/library clips, CMU recorded walk/type/sip)"
+  "rigAndClips": "extensions/newsroom/tool/assets/classic-motion/build-reference.py (Mesh2Motion CC0 rig/library clips, CMU recorded walk/type/sip)"
  },
  "approximations": [
   "Face and neck come from the free superhero base: a strong young face; age is carried by grey hair, a grey beard and glasses.",
@@ -642,7 +642,7 @@
   }
  },
  "status": "office cast: contacts baked against the proof-stage fixture; at real desks the office seats the body from the typing calibration in the asset (scene extras)",
- "authoring": "tools/newsroom/assets/kit-cast/assemble-kit.py, adapt-kit.py, pack-kit.mjs",
+ "authoring": "extensions/newsroom/tool/assets/kit-cast/assemble-kit.py, adapt-kit.py, pack-kit.mjs",
  "receipts-kit-motion.glb": {
   "sha256": "0f29c9340afad3778efeedb0b077ecda52bbe76e5c3756cff391bce4bddee9af"
  }
